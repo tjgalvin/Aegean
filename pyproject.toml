@@ -54,7 +54,7 @@ Changelog = "https://github.com/PaulHancock/Aegean/blob/main/CHANGELOG.md"
 [project.optional-dependencies]
 fast = ['numba>=0.60.0']
 faster = ["AegeanTools[fast]","mpi4py>=4.1"]
-dev = ['pytest']
+dev = ['pytest', 'pre-commit']
 
 [tool.hatch]
 # The version comes from the most recent git tag (e.g. v2.3.5), written to
@@ -64,3 +64,29 @@ build.hooks.vcs.version-file = "AegeanTools/_version.py"
 build.targets.wheel.packages = ["AegeanTools"]
 # *.fits is in .gitignore, which hatchling honours, so ship the MOC explicitly.
 build.artifacts = ["AegeanTools/data/MOC.fits"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+# Pin the rules explicitly: ruff's own default set is much broader.
+# This starting set is deliberately small. Turn more on one PR at a time:
+#   1. drop the ignores below (bare `except:`, ambiguous `l` names)
+#   2. enable the ruff-format hook in .pre-commit-config.yaml
+#   3. add "I" (isort), "UP" (pyupgrade; leave UP030/031/032 ignored) and
+#      "NPY" (ignore NPY002 in tests, whose expected data comes from np.random)
+#   4. add the typos hook, whitelisting the API word "priorized"
+#   5. enable UP030/031/032 (str.format and % -> f-strings, ~560 sites)
+select = ["E4", "E7", "E9", "F"]
+ignore = [
+    "E722",  # bare `except:`
+    "E741",  # ambiguous variable names such as `l`
+]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["AegeanTools", "tests"]
+ignore_missing_imports = true
+# Default strictness passes today. Next steps: check_untyped_defs = true
+# (~116 errors), then per-module `strict = true` for annotated modules.

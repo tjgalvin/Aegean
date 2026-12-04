@@ -1,0 +1,48 @@
+# Hooks run on every commit once installed (`pre-commit install`), and on
+# every PR in CI (the pre-commit job in .github/workflows/python-test.yml).
+# Tool settings live in pyproject.toml. This is a deliberately minimal set;
+# see the roadmap comment in pyproject.toml's [tool.ruff.lint] for what to
+# turn on next.
+
+# Test fixtures (FITS images, region files) must not be rewritten by fixers.
+exclude: ^tests/test_files/
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: "v6.0.0"
+    hooks:
+      - id: check-added-large-files
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: check-symlinks
+      - id: check-toml
+      - id: check-yaml
+      - id: debug-statements
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+      - id: trailing-whitespace
+        exclude: ^LICENSE$
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: "v0.17.6"
+    hooks:
+      - id: ruff-check
+        args: ["--fix", "--show-fixes"]
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: "v2.4.1"
+    hooks:
+      - id: mypy
+        files: ^(AegeanTools|tests)/
+        additional_dependencies: [numpy]
+
+  - repo: https://github.com/abravalheri/validate-pyproject
+    rev: "v0.27"
+    hooks:
+      - id: validate-pyproject
+
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: "0.40.0"
+    hooks:
+      - id: check-github-workflows
+      - id: check-readthedocs

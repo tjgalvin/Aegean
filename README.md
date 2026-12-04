@@ -21,6 +21,18 @@ Or you can clone or download the repository and then use `pip install .`
 You can use a pre-built version of AegeanTools from [![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=flat&logo=docker&logoColor=white)](https://hub.docker.com/r/paulhancock/aegean).
 Use `docker pull paulhancock/aegean` to pull the image.
 
+## Development
+
+To work on AegeanTools, install it in editable mode with the development tools, and set up the [pre-commit](https://pre-commit.com) hooks so that linting and type checks run on every commit:
+
+```bash
+pip install -e ".[dev]"
+pre-commit install
+pre-commit run --all-files  # optional: check the whole repository now
+```
+
+The same hooks run on every pull request, and the tests run with `pytest`.
+
 
 ## Help
 Please see the [wiki pages](https://github.com/PaulHancock/Aegean/wiki) for some help and examples. If you have questions that are not answered in the wiki please feel free to email me. If you have found a bug or some inconsistency in the code please [submit a ticket](https://github.com/PaulHancock/Aegean/issues) (which will trigger an email to me) and I'll get right on it. 

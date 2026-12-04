@@ -11,8 +11,22 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  pre-commit:
+    name: pre-commit
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.x"
+    - uses: pre-commit/action@v3.0.1
+      with:
+        extra_args: --all-files
 
+  build:
+    needs: [pre-commit]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -30,15 +44,9 @@ jobs:
         cache: "pip"
     - run: |
         python -m pip install --upgrade pip
-        python -m pip install flake8 pytest
+        python -m pip install pytest
         python -m pip install .
-        
-    - name: Lint with flake8
-      run: |
-        # stop the build if there are Python syntax errors or undefined names
-        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
-        # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
-        flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+    # linting is done by the pre-commit job above
     - name: Test
       run: |
         pytest
