@@ -18,6 +18,7 @@
 #
 import os
 import sys
+from importlib.metadata import PackageNotFoundError, version as _pkg_version
 sys.path.insert(0, os.path.abspath('..'))
 
 
@@ -62,7 +63,6 @@ author = u'PaulHancock'
 # built documents.
 #
 # Both are taken from the installed package, whose version comes from git tags.
-from importlib.metadata import PackageNotFoundError, version as _pkg_version
 try:
     # The full version, including alpha/beta/rc tags.
     release = _pkg_version('AegeanTools')
