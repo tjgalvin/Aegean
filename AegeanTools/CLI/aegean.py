@@ -36,7 +36,7 @@ def check_projection(filename, options, log=logger):
         Options from the command line
     """
     header = astropy.io.fits.getheader(filename)
-    if not ("SIN" in header["CTYPE1"]):
+    if "SIN" not in header["CTYPE1"]:
         if options.imgpsf is None:
             projection = header["CTYPE1"].split("-")[-1]
             logger.warning(

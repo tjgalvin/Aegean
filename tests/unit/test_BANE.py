@@ -74,7 +74,7 @@ def test_ND_images():
     fname = fbase.format(5)
     try:
         BANE.filter_image(fname, out_base=outbase)
-    except Exception as e:
+    except Exception:
         pass
     else:
         raise AssertionError("BANE failed on 5d image in unexpected way")
@@ -95,7 +95,7 @@ def test_slice():
     # die niecely when using an invalid cube_index
     try:
         BANE.filter_image(fname, out_base=None, nslice=1, cube_index=3)
-    except Exception as e:
+    except Exception:
         raise AssertionError("BANE didn't die safely with cube_index=3")
 
 
